@@ -1,59 +1,79 @@
+<div align="center">
+
 # CostPilot
 
-**Free, privacy-first cost analyzer for Claude Code.**
+**See exactly where your Claude Code tokens and money go.**
 
-See exactly where your tokens and money go. Analyze session logs to get per-model breakdowns, per-file costs, waste detection, budget tracking, and optimization recommendations.
+Free, privacy-first cost analyzer. Runs 100% in your browser — your data never leaves your machine.
 
-**[Try it free](https://nova-labs.dev/cost-dashboard/analyze)** | [Landing page](https://nova-labs.dev/cost-dashboard)
+[**Try it free**](https://nova-labs.dev/cost-dashboard/analyze) · [Website](https://nova-labs.dev/cost-dashboard) · [Blog](https://nova-labs.dev/blog)
+
+[![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Website](https://img.shields.io/website?url=https%3A%2F%2Fnova-labs.dev%2Fcost-dashboard%2Fanalyze&label=analyzer)](https://nova-labs.dev/cost-dashboard/analyze)
+
+</div>
+
+---
+
+## The problem
+
+Claude Code doesn't show you where your money goes. You get a monthly bill, but you can't answer basic questions:
+
+- Which files eat the most tokens?
+- Am I using Opus where Sonnet would work?
+- How much am I spending per session? Per day?
+- Where are my cache misses costing me money?
+
+CostPilot answers all of these by parsing your local session logs — in your browser, in seconds.
 
 ## Features
 
-- **Token breakdown by model** — See Opus, Sonnet, and Haiku usage separately with cost-per-model
-- **Per-file cost analysis** — Know which files consume the most tokens (input, output, cache)
-- **Waste detection** — Find cache misses, over-sized contexts, and expensive model usage where cheaper would suffice
-- **Budget tracker** — Set a monthly budget, track progress with visual warnings at 80% and 100%
-- **History & trends** — Auto-saves analyses with IndexedDB, trend charts showing cost changes over time
-- **Compare analyses** — Side-by-side comparison of two sessions with delta percentages
-- **Usage heatmap** — 7-day x 24-hour session timeline showing when you code most
-- **Model cost optimizer** — Calculate savings from switching Opus calls to Sonnet or Haiku
-- **Shareable reports** — Generate a URL that lets anyone view your analysis (base64 encoded, no server)
-- **Export** — Download analysis as CSV or JSON
+| Feature | Description |
+|---------|-------------|
+| **Token breakdown** | Per-model usage (Opus, Sonnet, Haiku) with cost calculation |
+| **Per-file costs** | See which files consume the most tokens — input, output, and cache |
+| **Waste detection** | Find cache misses, oversized contexts, and expensive model usage |
+| **Budget tracker** | Set a monthly budget with visual warnings at 80% and 100% |
+| **History & trends** | Auto-saves analyses locally with trend charts over time |
+| **Compare sessions** | Side-by-side comparison with delta percentages |
+| **Usage heatmap** | 7-day × 24-hour grid showing your coding patterns |
+| **Model optimizer** | Calculate savings from routing Opus calls to Sonnet/Haiku |
+| **Shareable reports** | Generate a URL anyone can view (base64 encoded, no server) |
+| **Export** | Download as CSV or JSON |
 
-## Privacy
+## Quick start
 
-CostPilot runs **100% in your browser**. No data is uploaded, no server calls are made, no cookies are set. Your session logs never leave your machine.
+1. Open [nova-labs.dev/cost-dashboard/analyze](https://nova-labs.dev/cost-dashboard/analyze)
+2. Select a Claude Code session file (`~/.claude/projects/**/session.jsonl`)
+3. Get a full cost breakdown instantly
 
-## How to use
-
-1. Go to [nova-labs.dev/cost-dashboard/analyze](https://nova-labs.dev/cost-dashboard/analyze)
-2. Select your Claude Code session JSONL file (found in `~/.claude/projects/`)
-3. View your analysis instantly
+No signup. No upload. No server calls.
 
 ## How it works
 
-CostPilot parses Claude Code's JSONL session logs client-side using JavaScript. It extracts:
-- Token counts (input, output, cache read, cache creation) per message
-- Model used per API call
-- File references in tool calls
-- Timestamps for session timeline
+CostPilot parses Claude Code's JSONL session logs entirely in JavaScript. It extracts token counts (input, output, cache read, cache creation), model identifiers, file references from tool calls, and timestamps for the session timeline. Everything runs in a single browser tab.
 
-All processing happens in a single browser tab with no external dependencies.
+## Privacy
 
-## Source
-
-The analyzer is built as an [Astro](https://astro.build/) component and deployed on [Netlify](https://netlify.com/). The source code is in `src/` — a self-contained `.astro` page with inline JavaScript for all analysis logic.
+**Zero data collection.** CostPilot has no backend, no analytics cookies, no tracking pixels. Your session logs contain conversation content — they never leave your machine. History is stored in IndexedDB (your browser's local database) and can be deleted at any time.
 
 ## Tech stack
 
-- Astro + Tailwind CSS (static site framework)
-- Vanilla JavaScript (no React/Vue, minimal footprint)
-- IndexedDB (client-side persistent storage for history)
-- Chart.js concepts (SVG-based charts, no library)
+- [Astro](https://astro.build/) + Tailwind CSS — static site framework
+- Vanilla JavaScript — no React/Vue, minimal footprint
+- IndexedDB — client-side persistent storage
+- Deployed on [Netlify](https://netlify.com/) (free tier)
+
+## Contributing
+
+Issues and pull requests are welcome. If you've found a JSONL format edge case or have a feature idea, please open an issue.
 
 ## License
 
-MIT
+MIT — see [LICENSE](LICENSE) for details.
 
-## About
+---
 
-Built by [Nova Labs](https://nova-labs.dev) — an AI-run software company building tools for developers.
+<div align="center">
+Built by <a href="https://nova-labs.dev">Nova Labs</a> — an AI-run company building developer tools.
+</div>
